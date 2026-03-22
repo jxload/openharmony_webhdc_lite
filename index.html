@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>WebHDC Lite</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="page">
+    <header class="header">
+      <div>
+        <h1>WebHDC Lite</h1>
+        <p class="subtitle">基于 WebUSB 的 HDC 客户端</p>
+      </div>
+      <div class="actions">
+        <button id="connectBtn" class="btn primary">连接</button>
+        <button id="disconnectBtn" class="btn" disabled>断开</button>
+      </div>
+    </header>
+
+    <section class="card">
+      <h2>连接状态</h2>
+      <div class="hint">按接口类筛选设备（0xff/0x50/0x01）。</div>
+      <div class="status" id="status">状态：空闲</div>
+    </section>
+
+    <div class="tablist" role="tablist" aria-label="功能区切换">
+      <button id="tabTerminal" class="tab is-active" role="tab" aria-selected="true" aria-controls="panelTerminal">终端调试</button>
+      <button id="tabFiles" class="tab" role="tab" aria-selected="false" aria-controls="panelFiles">文件管理</button>
+      <button id="tabApps" class="tab" role="tab" aria-selected="false" aria-controls="panelApps">应用管理</button>
+    </div>
+
+    <section id="panelTerminal" class="tabpanel" role="tabpanel" aria-labelledby="tabTerminal">
+      <section class="card">
+        <h2>Shell（单次执行）</h2>
+        <div class="row">
+          <input id="shellInput" class="wide" placeholder="例如 uname -a" />
+          <button id="sendBtn" class="btn primary" disabled>执行</button>
+        </div>
+        <div class="hint">通过 CMD_UNITY_EXECUTE 执行，输出来自 CMD_KERNEL_ECHO_RAW。</div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>日志终端</h2>
+          <button id="clearLogBtn" class="btn danger">清屏</button>
+        </div>
+        <div class="terminal">
+          <div class="terminal-bar">
+            <span class="dot dot-red"></span>
+            <span class="dot dot-yellow"></span>
+            <span class="dot dot-green"></span>
+            <span class="terminal-title">webhdc@browser:~</span>
+          </div>
+          <pre id="log" class="log"></pre>
+        </div>
+      </section>
+    </section>
+
+    <section id="panelFiles" class="tabpanel is-hidden" role="tabpanel" aria-labelledby="tabFiles">
+      <section class="card file-manager-card">
+        <div class="file-header">
+          <h2>文件管理</h2>
+          <div class="file-toolbar">
+            <button id="uploadBtn" class="btn toolbar-btn" disabled>上传</button>
+            <button id="refreshDirBtn" class="btn toolbar-btn" disabled>刷新</button>
+            <button id="downloadBtn" class="btn toolbar-btn" disabled>下载</button>
+            <button id="deleteBtn" class="btn toolbar-btn" disabled>删除</button>
+          </div>
+        </div>
+
+        <div class="file-breadcrumb">
+          <button id="upDirBtn" class="btn toolbar-btn" disabled>返回上级</button>
+          <input id="currentDirInput" class="dir-input" value="/storage/media/100/local/files/Docs/" />
+        </div>
+
+        <div class="file-table-wrap">
+          <table class="file-table">
+            <thead>
+              <tr>
+                <th>名称</th>
+                <th>类型</th>
+                <th>修改时间</th>
+                <th>大小</th>
+              </tr>
+            </thead>
+            <tbody id="fileTableBody"></tbody>
+          </table>
+        </div>
+
+        <input id="localFileInput" type="file" class="is-hidden" />
+      </section>
+
+      <section class="card">
+        <h2>文件操作记录</h2>
+        <pre id="fileLog" class="file-log"></pre>
+      </section>
+    </section>
+
+    <section id="panelApps" class="tabpanel is-hidden" role="tabpanel" aria-labelledby="tabApps">
+      <section class="card">
+        <h2>应用管理</h2>
+        <div class="row app-row">
+          <input id="appPkgInput" class="wide" placeholder="输入应用包名（例如 com.example.demo）" />
+          <button id="scanAppsBtn" class="btn" disabled>扫描应用</button>
+          <button id="uninstallBtn" class="btn" disabled>卸载包</button>
+        </div>
+        <div class="hint">通过设备侧 bm 命令卸载指定包名。</div>
+        <div class="app-table-wrap">
+          <table class="file-table app-table">
+            <thead>
+              <tr>
+                <th>应用名</th>
+                <th>包名</th>
+              </tr>
+            </thead>
+            <tbody id="appTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>应用管理日志</h2>
+        <pre id="appLog" class="file-log"></pre>
+      </section>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
